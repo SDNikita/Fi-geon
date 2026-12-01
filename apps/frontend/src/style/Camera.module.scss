@@ -1,49 +1,125 @@
-// Локальные стили компонента.
+.camera,
+.session {
+    display: grid;
+    gap: var(--space-3);
+    min-width: 0;
+}
+
 .container {
     position: relative;
+    overflow: hidden;
     width: 100%;
-    max-width: 800px;
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-level-0);
 }
 
 .cameraVideo {
     display: block;
     width: 100%;
+    height: auto;
+    aspect-ratio: auto 16 / 9;
 }
 
 .cameraCanvas {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
 }
 
-.cameraError {
-    color: var(--color-danger-default);
+.frameStatus {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-round);
+    background: var(--color-overlay);
+    color: var(--color-content-primary);
+    font-size: var(--font-size-caption);
 }
 
-.exerciseControls {
+.frameStatus::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-content-tertiary);
+}
+
+.frameStatus[data-active='true']::before {
+    background: var(--color-success-default);
+}
+
+.cameraOverlay {
+    position: absolute;
+    right: var(--space-3);
+    bottom: var(--space-3);
+    left: var(--space-3);
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin: 16px;
+    justify-content: space-between;
+    gap: var(--space-2);
+    pointer-events: none;
+    font-size: var(--font-size-caption);
 }
 
-.exerciseControls select, .exerciseControls button {
-    font: inherit;
-    padding: 8px;
+.cameraOverlay > span,
+.cameraOverlay > strong {
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-round);
+    background: var(--color-overlay);
+    color: var(--color-content-primary);
 }
 
-.exerciseHint {
-    margin: 16px;
+.cameraError {
+    margin: 0;
+    padding: var(--space-3);
+    border-radius: var(--radius-sm);
+    background: var(--color-danger-subtle);
+    color: var(--color-danger-default);
+    font-size: var(--font-size-body-small);
+    overflow-wrap: anywhere;
 }
 
-.container {
-    margin: 0 auto;
+.feedback p {
+    margin: 0;
+    font-size: var(--font-size-body-small);
 }
 
-.poseDebug {
-    padding: 16px;
+.hint {
+    color: var(--color-content-secondary);
+}
+
+.details {
+    padding: var(--space-3);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-level-1);
+    color: var(--color-content-secondary);
+    font-size: var(--font-size-body-small);
+}
+
+.details summary {
+    cursor: pointer;
+}
+
+.details p {
+    margin-block: var(--space-3);
+}
+
+.statistics {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+}
+
+.statistic {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
 }

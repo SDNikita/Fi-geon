@@ -1,0 +1,173 @@
+.page {
+    display: grid;
+    gap: var(--space-4);
+    width: 100%;
+    max-width: 1100px;
+    margin-inline: auto;
+    padding: var(--space-4);
+}
+
+.header,
+.enemyHeading,
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.header h1 {
+    flex: 1;
+    margin: 0;
+    font-size: var(--font-size-h4);
+}
+
+.back {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-content-secondary);
+    font-size: 0;
+    text-decoration: none;
+}
+
+.battle {
+    display: grid;
+    gap: var(--space-5);
+    align-items: start;
+}
+
+.enemy {
+    display: grid;
+    gap: var(--space-3);
+    min-width: 0;
+}
+
+.enemyHeading h2 {
+    margin: 0;
+    font-size: var(--font-size-h4);
+}
+
+.enemyHeading > span,
+.resistance {
+    color: var(--color-content-secondary);
+    font-size: var(--font-size-caption);
+}
+
+.health {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--radius-round);
+    background: var(--color-surface-level-3);
+}
+
+.health::-webkit-progress-bar {
+    background: var(--color-surface-level-3);
+}
+
+.health::-webkit-progress-value {
+    background: var(--color-danger-default);
+    border-radius: var(--radius-round);
+}
+
+.health::-moz-progress-bar {
+    background: var(--color-danger-default);
+    border-radius: var(--radius-round);
+}
+
+.weaknesses {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-caption);
+}
+
+.weaknesses > span:first-child {
+    color: var(--color-content-secondary);
+}
+
+.badge {
+    padding: var(--space-2);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-xs);
+    background: var(--color-primary-subtle);
+    color: var(--color-primary-default);
+}
+
+.resistance {
+    margin: 0;
+}
+
+.arena {
+    display: grid;
+    place-items: center;
+    padding: var(--space-3);
+    border-radius: var(--radius-lg);
+    background: radial-gradient(ellipse at center, var(--color-background-glow), transparent 70%);
+}
+
+.arena img {
+    display: block;
+    width: min(100%, 320px);
+    height: 240px;
+    object-fit: contain;
+}
+
+.footer {
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border-default);
+}
+
+.timer {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-content-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.timer svg {
+    color: var(--color-primary-default);
+}
+
+.finish {
+    display: grid;
+    place-items: center;
+    min-height: var(--control-height-md);
+    padding-inline: var(--space-4);
+    border: 1px solid var(--color-primary-default);
+    border-radius: var(--radius-sm);
+    color: var(--color-primary-default);
+    text-decoration: none;
+}
+
+.back:focus-visible,
+.finish:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 3px;
+}
+
+@media (min-width: 900px) {
+    .page {
+        padding: var(--space-6);
+        gap: var(--space-6);
+    }
+
+    .battle {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: var(--space-6);
+    }
+
+    .arena img {
+        height: 320px;
+    }
+
+    .back {
+        font-size: var(--font-size-body-small);
+    }
+}

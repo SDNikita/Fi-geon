@@ -9,7 +9,8 @@ import SettingPage from "./pages/SettingPage/SettingPage";
 import ProfilePage from "./pages/ProfilePage/ProfilePage";
 import ProgressPage from "./pages/ProgressPage/ProgressPage";
 import MainLayout from "./app/MainLayout/MainLayout";
-
+import RegisterPage from "./pages/RegisterPage/RegisterPage";
+import LoginPage from "./pages/LoginPage/LoginPage";
 function App() {
   return (
     <BrowserRouter>
@@ -17,6 +18,9 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/ui-kit" element={<UiKitPage />} />
         <Route path="/choose-school" element={<SchoolPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        
 
         <Route element={<MainLayout />}>
           <Route path = "/dungeon" element = {<DungeonPage/>}/>

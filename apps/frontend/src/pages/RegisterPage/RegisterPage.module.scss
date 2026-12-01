@@ -1,0 +1,83 @@
+.page {
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    padding: var(--space-6) var(--space-4);
+
+    background-color: var(--color-surface-level-0);
+    background-image:
+        linear-gradient(
+            var(--color-background-shade),
+            var(--color-background-shade)
+        ),
+        url('../../assets/backgrounds/night-temple.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center, 24% center;
+}
+
+.card {
+    display: grid;
+    gap: var(--space-6);
+    width: 100%;
+    max-width: 440px;
+    padding: var(--space-5);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-level-2);
+}
+.intro p {
+    margin-top: var(--space-3);
+    font-size: var(--font-size-body);
+}
+.form {
+    display: grid;
+    gap: var(--space-4);
+}
+
+.form > [data-slot='input-field'] {
+    width: 100%;
+}
+
+.login {
+    margin: 0;
+    color: var(--color-content-secondary);
+    text-align: center;
+}
+
+.login a {
+    color: var(--color-primary-default);
+}
+
+@media (max-width: 359px) {
+    .page {
+        padding: var(--space-4);
+    }
+}
+
+@media (min-width: 1000px) {
+    .page {
+        padding: var(--space-12);
+        background-position: center;
+    }
+
+    .layout {
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        align-items: center;
+        gap: var(--space-12);
+        max-width: 1120px;
+    }
+
+    .heading {
+        font-size: clamp(44px, 4vw, 56px);
+    }
+
+    .intro p {
+        max-width: 32ch;
+        font-size: 18px;
+    }
+
+    .card {
+        padding: var(--space-6);
+    }
+}

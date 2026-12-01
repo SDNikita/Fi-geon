@@ -33,13 +33,13 @@ function HomePage() {
             />
 
             <div className={styles.actions}>
-                <Button size="lg" fullWidth onClick={() => navigate('/training')}>
+                <Button size="lg" fullWidth onClick={() => navigate('/register')}>
                     Начать путь
                 </Button>
 
                 <div className={styles.login}>
                     <span>Уже есть аккаунт?</span>
-                    <Button variant="ghost" size="sm">
+                    <Button variant="ghost" size="sm" onClick={() => navigate('/login')}>
                         Войти
                     </Button>
                 </div>
