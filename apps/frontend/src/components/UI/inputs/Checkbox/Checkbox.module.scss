@@ -1,6 +1,7 @@
 // Локальные стили компонента.
 .checkbox {
-    display: inline-flex;
+    display: flex;
+    width: 100%;
     align-items: center;
     gap: var(--space-2);
     min-height: var(--checkbox-height);
@@ -33,7 +34,7 @@
 
 .md {
     --checkbox-height: var(--control-height-md);
-    --checkbox-size: 20px;
+    --checkbox-size: 24px;
 }
 
 .lg {
@@ -54,9 +55,9 @@
     margin: 0;
     margin-inline-start: auto;
 
-    border: 1px solid var(--color-border-focus);
+    border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-round);
-    background: 
+    background:
         radial-gradient(
             circle at var(--thumb-offset) center,
             var(--color-content-secondary) var(--thumb-radius),
@@ -64,7 +65,7 @@
         )
         var(--color-surface-level-4);
     cursor: pointer;
-}   
+}
 
 .control:checked {
     border-color: var(--color-primary-default);
@@ -75,4 +76,22 @@
             transparent calc(var(--thumb-radius) + 1px)
         )
         var(--color-primary-default);
+}
+.control:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 3px;
+}
+
+.control:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.checkbox:has(.control:disabled) {
+    color: var(--color-content-disabled);
+    cursor: not-allowed;
+}
+
+.checkbox:has(.control:disabled) .label {
+    color: var(--color-content-disabled);
 }

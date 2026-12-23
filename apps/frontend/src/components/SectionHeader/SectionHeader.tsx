@@ -33,10 +33,8 @@ function SectionHeader({
                 <Heading
                     id={headingId}
                     className={[styles.title, styles[`h${level}`], titleClassName].filter(Boolean).join(' ')}>
-                                 
-                    <span>
-                        {title}
-                    </span>
+
+                    {title}
                 </Heading>
 
                 {description && (

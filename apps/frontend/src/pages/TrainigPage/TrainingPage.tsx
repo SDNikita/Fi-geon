@@ -40,8 +40,7 @@ function TrainingPage() {
                 </IconButton>
             </header>
 
-            <div className={styles.battle}>
-                <Camera paused={paused} />
+            <Camera paused={paused}>
 
                 <section className={styles.enemy}>
                     <div className={styles.enemyHeading}>
@@ -59,7 +58,7 @@ function TrainingPage() {
                         <img src={golem} alt="Ледяной страж" />
                     </div>
                 </section>
-            </div>
+            </Camera>
 
             <footer className={styles.footer}>
                 <span className={styles.timer}><ClockIcon size={20} />{time}{paused && ' · Пауза'}</span>

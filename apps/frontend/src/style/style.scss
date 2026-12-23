@@ -2,24 +2,27 @@
   // Тёмная тема «Ночной храм»: чернила, пергамент и приглушённое золото.
   color-scheme: dark;
 
-  --color-surface-level-0: #0c1519;
-  --color-surface-level-1: #111d22;
-  --color-surface-level-2: #1d2a2e;
-  --color-surface-level-3: #263439;
-  --color-surface-level-4: #34464b;
-  --color-surface-level-5: #455c60;
-  --color-surface-selected: #28363a;
-  --color-surface-navigation: #213036;
-  --color-background-glow: rgb(104 143 145 / 16%);
-  --color-background-shade: rgb(6 13 17 / 28%);
+--color-surface-level-0: #090a0b;
+--color-surface-level-1: #101113;
+--color-surface-level-2: #191b1e;
+--color-surface-level-3: #23262a;
+--color-surface-level-4: #32373c;
+--color-surface-level-5: #454d54;
 
+--color-surface-navigation: #131517;
+--color-surface-selected: #2b2821;
+--color-surface-disabled: #24272a;
+
+ --color-background-shade: rgb(5 6 8 / 64%);
+--color-background-glow: rgb(180 190 200 / 4%);
+--color-overlay: rgb(5 6 8 / 84%);
   // Основное действие и выбранные элементы — тёплое золото.
-  --color-primary-default: #c9b379;
-  --color-primary-hover: #ddc997;
-  --color-primary-active: #b39a60;
-  --color-primary-subtle: #333026;
-  --color-primary-content: #151b1c;
-  --color-accent-secondary: #8ba9a3;
+  --color-primary-default: #d3b985;
+  --color-primary-hover: #e3cda4;
+  --color-primary-active: #bfa16c;
+  --color-primary-subtle: #343126;
+  --color-primary-content: #191c17;
+  --color-accent-secondary: #a4b9a8;
 
   // Золото и бронза.
   --color-gold-default: var(--color-primary-default);
@@ -29,16 +32,16 @@
   --color-gold-content: var(--color-primary-content);
 
   // Текст и иконки.
-  --color-content-primary: #f1eee5;
-  --color-content-secondary: #c3cbc8;
-  --color-content-tertiary: #9aa9a6;
-  --color-content-disabled: #70817f;
+--color-content-primary: #f0eee8;
+--color-content-secondary: #c0c3c4;
+--color-content-tertiary: #969da1;
+--color-content-disabled: #727a80;
 
   // Границы и выделение фокуса.
-  --color-border-subtle: #27383d;
-  --color-border-default: #3f5358;
-  --color-border-strong: #718b8a;
-  --color-border-focus: #e0cb98;
+--color-border-subtle: #292d31;
+--color-border-default: #3e454b;
+--color-border-strong: #707b83;
+  --color-border-focus: #e3cda4;
 
   // Состояния.
   --color-success-default: #9dbbb0;
@@ -49,10 +52,6 @@
   --color-warning-subtle: #3b3324;
   --color-info-default: #9cbcc8;
   --color-info-subtle: #23363f;
-
-  // Отключённые элементы и затемнение.
-  --color-surface-disabled: #253034;
-  --color-overlay: rgb(6 13 17 / 78%);
 
   // Игровые показатели.
   --color-health: var(--color-danger-default);
@@ -72,12 +71,12 @@
 
   --mobile-navigation-height: 80px;
 
-  // shared control heights
+  // Общая высота элементов управления.
   --control-height-sm: 36px;
-  --control-height-md: 46px;
-  --control-height-lg: 54px;
+  --control-height-md: 48px;
+  --control-height-lg: 56px;
 
-  // radius
+  // Скругления.
   --radius-none: 0;
   --radius-xs: 6px;
   --radius-sm: 10px;
@@ -87,7 +86,7 @@
   --radius-sheet: 28px;
   --radius-round: 9999px;
 
-  // font size
+  // Размеры текста.
   --font-size-h1: 32px;
   --font-size-h2: 24px;
   --font-size-h3: 20px;
@@ -117,14 +116,29 @@
   --line-height-body: 1.5;
   --line-height-relaxed: 1.7;
 
-  // screen
-  --max-width-pc: 1200px;
+  // Общая сетка страниц.
+  --max-width-pc: 1120px;
+  --page-padding: 16px;
+  --page-gap: 24px;
+
 }
 // Размеры элементов включают внутренние отступы и границы.
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+@media (min-width: 900px) {
+    :root {
+        --page-padding: 32px;
+    }
+}
+
+@media (max-width: 899px) {
+    :root {
+        --control-height-sm: 44px;
+    }
 }
 
 body {

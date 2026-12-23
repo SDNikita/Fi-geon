@@ -40,27 +40,27 @@ const items: NavigationItem[]=[
         label: 'Настройки',
         icon:<GearIcon size = {20}/>,
         mobile:false
-    },    
+    },
 ];
 
 function AppNavigation(){
-    const level =1;
-    const experience = 350;
-    const nextLevelExperience = 1000;
+    const level =4;
+    const experience = 120;
+    const nextLevelExperience = 250;
 
    return(
     <nav className={styles.navigation}>
 
-        <SectionHeader  className={styles.header}
+        <SectionHeader
+            className={styles.header}
+            titleClassName={styles.brandTitle}
             title = "Dungeon Training"
             description = "Путь воина"
-            icon ={
-                <img src={Logo} alt = ""/>
-            }>
+            icon ={<img src={Logo} alt = ""/>}>
 
         </SectionHeader>
-        
-            
+
+
         <div className={styles.links}>
             {items.map((item) =>(
                 <NavTab
@@ -74,12 +74,14 @@ function AppNavigation(){
                 </NavTab>
             ))}
         </div>
-        
+
         <div className={styles.bottom}>
             <div className={styles.levelCard}>
                 <div className={styles.levelHeading}>
                     <strong>Уровень {level}</strong>
-                     <span className={styles.levelIcon}>⚔</span>
+                    <span className={styles.levelIcon}>
+                        <ChartBarIcon size={20} />
+                    </span>
                 </div>
 
                 <progress

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { GearIcon, HeartIcon, PersonSimpleRunIcon, BarbellIcon  } from '@phosphor-icons/react';
+import { GearIcon } from '@phosphor-icons/react';
 import SectionHeader from '../../components/SectionHeader/SectionHeader';
 import dragonIcon from '../../assets/school-dragon.svg';
 import styles from './ProfilePage.module.scss';
@@ -23,7 +23,7 @@ function ProfilePage(){
             <section className={styles.playerCard}>
                 <div className={styles.emblem}>
                     {/* позже заменить на  иконку в зависимости от школы*/}
-                    <img src={dragonIcon} alt="" /> 
+                    <img src={dragonIcon} alt="" />
                 </div>
 
                 <div>
@@ -63,13 +63,19 @@ function ProfilePage(){
 
             <section className={styles.statsCard}>
                 <h2 className={styles.sectionTitle}>Характеристики</h2>
-                <section className={styles.stats}>
-
-                </section>
+                <p className={styles.empty}>Уровень каждого упражнения определяет урон в бою. Здесь появится его прогресс.</p>
+                <dl className={styles.stats}>
+                    {['Отжимания', 'Приседания', 'Пресс', 'Прыжки'].map((exercise) => (
+                        <div className={styles.stat} key={exercise}>
+                            <dt>{exercise}</dt><dd>—</dd>
+                        </div>
+                    ))}
+                </dl>
             </section>
 
             <section className={styles.playerAchievement}>
                 <h2 className={styles.sectionTitle}>Достижения</h2>
+                <p className={styles.empty}>Здесь будут собраны награды за пройденные испытания и регулярные тренировки.</p>
             </section>
 
         </main>

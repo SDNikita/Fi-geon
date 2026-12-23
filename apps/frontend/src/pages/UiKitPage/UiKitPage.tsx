@@ -125,6 +125,7 @@ function UiKitPage() {
             <Button variant="secondary">Secondary</Button>
             <Button variant="ghost">Ghost</Button>
             <Button variant="gold">Gold</Button>
+            <Button variant="danger">Выйти из аккаунта</Button>
           </div>
         </div>
 

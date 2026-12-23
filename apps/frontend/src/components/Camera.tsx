@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { createPoseDetector } from '../services/pose/PoseDetector';
 import { LandmarkSmoother } from '../services/pose/LandmarkSmoother';
 import { AutoExerciseDetector } from '../services/pose/exercises/AutoExerciseDetector';
@@ -6,7 +7,7 @@ import type { ExerciseType, MovementState } from '../services/pose/exercises/Exe
 import { drawPose } from '../services/pose/PoseRenderer';
 import styles from '../style/Camera.module.scss';
 import Button from './UI/button/Button/Button';
-const names = { pushUp: 'Отжимания', sitUp: 'Пресс', jumpingJack: 'Jumping jack', squat: 'Приседания' };
+const names = { pushUp: 'Отжимания', sitUp: 'Пресс', jumpingJack: 'Прыжки', squat: 'Приседания' };
 const phases = { waiting: 'Примите исходное положение', ready: 'Исходное положение', active: 'Вернитесь в исходное положение' };
 function CameraSession({ paused }: { paused: boolean }) {
     const videoRef = useRef<HTMLVideoElement>(null);
@@ -160,19 +161,19 @@ function CameraSession({ paused }: { paused: boolean }) {
             <video ref={videoRef} autoPlay playsInline muted className={styles.cameraVideo}/>
             <canvas ref={canvasRef} className={styles.cameraCanvas}/>
             <span className={styles.frameStatus} data-active={!paused && inFrame}>
-                {paused ? 'Пауза' : error ? 'Камера недоступна' : inFrame ? 'В кадре' : 'Ожидание камеры'}
+                {paused ? 'Пауза' : error ? 'Камера недоступна' : inFrame ? 'Поза распознана' : 'Ожидание камеры'}
             </span>
             <div className={styles.cameraOverlay}>
                 <span>{paused ? 'Тренировка приостановлена' : exercise ? names[exercise] : 'Встаньте в кадр'}</span>
                 <strong>{exercise ? counts[exercise] : 0} повторов</strong>
             </div>
         </div>
-        {error && <p className={styles.cameraError} role="alert">Не удалось запустить камеру. Проверьте разрешение на её использование. {error}</p>}
         <div className={styles.feedback}>
+            {error && <p className={styles.cameraError} role="alert">Камера недоступна. Разрешите доступ к ней в браузере и перезапустите камеру через раздел помощи.</p>}
             <p>{paused ? 'Продолжите тренировку, когда будете готовы.' : phases[phase]}</p>
             {!paused && <p className={styles.hint}>{hint}</p>}
         </div>
-        <details className={styles.details}>
+        <details className={`${styles.details} ${styles.counters}`}>
             <summary>Статистика упражнений</summary>
             <div className={styles.statistics}>
                 {(Object.keys(names) as ExerciseType[]).map((type) => (
@@ -183,11 +184,12 @@ function CameraSession({ paused }: { paused: boolean }) {
         </details>
     </div>;
 }
-export default function Camera({ paused = false }: { paused?: boolean }) {
+export default function Camera({ paused = false, children }: { paused?: boolean; children?: ReactNode }) {
     const [session, setSession] = useState(0);
-    return <div className={styles.camera}>
+    return <div className={children ? `${styles.camera} ${styles.withOpponent}` : styles.camera}>
         <CameraSession key={session} paused={paused}/>
-        <details className={styles.details}>
+        {children && <div className={styles.opponent}>{children}</div>}
+        <details className={`${styles.details} ${styles.help}`}>
             <summary>Помощь с камерой</summary>
             <p>Упражнение определяется автоматически. Всё тело должно быть в кадре.
             Для приседаний лучше расположить камеру сбоку или под небольшим углом. Для пресса расположите камеру сбоку, для jumping jack — спереди.

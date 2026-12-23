@@ -1,34 +1,18 @@
 .shell {
-    display: flow-root;
     --sidebar-width: 240px;
+    display: flow-root;
     min-height: 100svh;
-
+    background: var(--color-surface-level-1);
 }
 
 .content {
     min-width: 0;
-
-    padding-bottom: calc(
-        var(--mobile-navigation-height) +
-        env(safe-area-inset-bottom, 0px)
-    );
+    padding-bottom: calc(var(--mobile-navigation-height) + env(safe-area-inset-bottom, 0px));
 }
 
 @media (min-width: 900px) {
     .content {
         margin-left: var(--sidebar-width);
         padding-bottom: 0;
-    }
-
-    .shell{
-        background-image:
-            linear-gradient(
-                rgb(9 20 24 / 35%),
-                rgb(9 20 24 / 65%)
-            ),
-        url('../../assets/backgrounds/backMain.png');
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
     }
 }

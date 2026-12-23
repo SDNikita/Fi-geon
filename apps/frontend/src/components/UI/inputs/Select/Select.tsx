@@ -2,7 +2,6 @@ import { useId } from 'react';
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import type { InputSize } from '../BaseInput/BaseInput';
 import inputStyles from '../BaseInput/BaseInput.module.scss';
-import fieldStyles from '../Input/Input.module.scss';
 import styles from './Select.module.scss';
 
 
@@ -10,7 +9,7 @@ type SelectOption = {
     value: string;
     label: string;
     disabled?: boolean;
-    
+
 };
 type SelectProps = Omit<ComponentPropsWithoutRef<'select'>, 'size' | 'children' | 'multiple'> & {
     label: string;

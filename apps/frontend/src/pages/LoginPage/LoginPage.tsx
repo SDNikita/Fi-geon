@@ -7,12 +7,12 @@ import Button from '../../components/UI/button/Button/Button';
 import styles from './LoginPage.module.scss';
 
 function LoginPage(){
-    
+
     const navigate = useNavigate();
 
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
-        navigate('/training');
+        navigate('/dungeon');
     }
 
 
@@ -38,15 +38,14 @@ function LoginPage(){
                             label="Пароль"
                             name="password"
                             type="password"
-                            autoComplete="new-password"
+                            autoComplete="current-password"
                             required
                             minLength={8}
                             hint="Не менее 8 символов"
                         />
+                        <Button type="submit" fullWidth size="lg">Войти</Button>
                     </form>
-                    <Button type="submit" fullWidth size="lg">
-                        Продолжить
-                    </Button>
+                    <p className={styles.register}>Нет аккаунта? <Link to="/register">Создать аккаунт</Link></p>
                 </section>
             </div>
 

@@ -1,33 +1,44 @@
-.page{
+.page {
     display: grid;
-    gap: var(--space-4);
+    gap: var(--page-gap);
+    width: 100%;
     max-width: var(--max-width-pc);
     margin-inline: auto;
-    padding: var(--space-6) var(--space-4);
-
-    .header{
-        flex-direction: row;
-        align-items: center;
-    }
+    padding: var(--space-6) var(--page-padding) var(--space-10);
 }
 
-.settings{
-    display:grid;
+.header {
+    min-height: 48px;
+}
+
+.settings {
+    display: grid;
     place-items: center;
-    width: var(--control-height-md);
-    height: var(--control-height-md);
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    color: var(--color-content-secondary);
+}
+
+.settings:hover {
+    background: var(--color-surface-level-3);
     color: var(--color-primary-default);
 }
 
-.playerCard{
-    display:flex;
+.settings:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 2px;
+}
+
+.playerCard {
+    display: flex;
     flex-direction: column;
     align-items: center;
-    gap:var(--space-4);
-    padding: var(--space-6) var(--space-4);
+    gap: var(--space-4);
+    padding: var(--space-6);
     background: var(--color-surface-level-2);
-    border: 1px solid var(--color-border-default);
-    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-md);
     text-align: center;
 }
 
@@ -35,100 +46,183 @@
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    width: 112px;
-    height: 112px;
+    width: 104px;
+    height: 104px;
     border: 1px solid var(--color-primary-default);
-    border-radius: var(--radius-round);
+    border-radius: 50%;
 }
 
 .emblem img {
     display: block;
-    width: 65%;
+    width: 64%;
 }
 
 .name {
     margin: 0;
-    font-size: var(--font-size-h2);
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
 }
 
 .school {
     margin: var(--space-1) 0 0;
     color: var(--color-content-secondary);
+    font-size: var(--font-size-body-small);
 }
 
 .sectionTitle {
     margin: 0;
     font-size: var(--font-size-h3);
+    font-weight: 600;
+    letter-spacing: -0.02em;
 }
 
-.levelCard{
-    display:grid;
-    gap: var(--space-3);
-    padding:var(--space-4);
+.levelCard {
+    display: grid;
+    align-content: start;
+    gap: var(--space-5);
+    padding: var(--space-5);
     background: var(--color-surface-level-2);
-    border: 1px solid var(--color-border-default);
-    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-md);
 }
 
-.stats{
-    display:grid;
-    gap: var(--space-3);
-    padding:var(--space-4);
-    background: var(--color-surface-level-2);
-    border: 1px solid var(--color-border-default);
-    border-radius: var(--radius-lg); 
-}
 .levelHeading {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-2);
+}
 
-    span {
-        color: var(--color-content-secondary);
-        font-size: var(--font-size-body-small);
-    }
+.levelHeading span {
+    color: var(--color-content-secondary);
+    font-size: var(--font-size-body-small);
+    font-variant-numeric: tabular-nums;
 }
 
 .experienceBar {
-        display: block;
-        width: 100%;
-        height: 8px;
-        accent-color: var(--color-primary-default);
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 8px;
+    border: 0;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--color-surface-level-4);
 }
+
+.experienceBar::-webkit-progress-bar {
+    background: var(--color-surface-level-4);
+}
+
+.experienceBar::-webkit-progress-value {
+    background: var(--color-primary-default);
+    border-radius: 4px;
+}
+
+.experienceBar::-moz-progress-bar {
+    background: var(--color-primary-default);
+    border-radius: 4px;
+}
+
 .trainingSummary {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     margin: 0;
-    padding-top: var(--space-3);
-    border-top: 1px solid var(--color-border-default);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border-subtle);
     text-align: center;
+}
 
-    div {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-1);
-        padding-inline: var(--space-1);
-    }
-    div + div {
-    border-inline-start: 1px solid var(--color-border-default);
-    }
+.trainingSummary div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-inline: var(--space-1);
+}
 
-    dt{
-        color: var(--color-content-secondary);
-        font-size: var(--font-size-caption);
-    }
+.trainingSummary div + div {
+    border-left: 1px solid var(--color-border-subtle);
+}
 
-    dd {
-        order: -1;
-        margin: 0;
-        font-weight: var(--font-weight-semibold);
-    }
-} 
+.trainingSummary dt {
+    color: var(--color-content-tertiary);
+    font-size: var(--font-size-caption);
+}
 
+.trainingSummary dd {
+    order: -1;
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.statsCard, .playerAchievement {
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-md);
+}
+
+.stats {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.stat:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.stat dt {
+    color: var(--color-content-secondary);
+}
+
+.stat dd {
+    margin: 0;
+    color: var(--color-content-tertiary);
+}
+
+.empty {
+    margin: 0;
+    max-width: 48ch;
+    color: var(--color-content-tertiary);
+    font-size: var(--font-size-body-small);
+    line-height: 1.6;
+}
 
 @media (min-width: 900px) {
-    .header{
-        grid-template-columns: minmax(0, 1fr) auto;
+    .page {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+        padding-top: var(--space-10);
+    }
+    .header, .playerCard {
+        grid-column: 1 / -1;
+    }
+    .playerCard {
+        flex-direction: row;
+        gap: var(--space-6);
+        text-align: left;
+    }
+    .playerAchievement {
+        grid-column: 1;
+    }
+    .statsCard {
+        grid-column: 2;
+        grid-row: 3 / 5;
     }
 }

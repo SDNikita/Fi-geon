@@ -1,8 +1,31 @@
-.camera,
-.session {
+.camera {
     display: grid;
     gap: var(--space-3);
     min-width: 0;
+}
+
+.session {
+    display: contents;
+}
+
+// На телефоне противник идёт сразу после подсказки, справка остаётся ниже.
+.withOpponent {
+    grid-template-areas: 'preview' 'feedback' 'opponent' 'counters' 'help';
+}
+
+.withOpponent .container { grid-area: preview; }
+.withOpponent .feedback { grid-area: feedback; }
+.withOpponent .opponent { grid-area: opponent; min-width: 0; }
+.withOpponent .counters { grid-area: counters; }
+.withOpponent .help { grid-area: help; }
+
+@media (min-width: 900px) {
+    .withOpponent {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        grid-template-areas: 'preview opponent' 'feedback opponent' 'counters opponent' 'help opponent';
+        column-gap: var(--space-6);
+        align-items: start;
+    }
 }
 
 .container {
@@ -89,6 +112,11 @@
 .feedback p {
     margin: 0;
     font-size: var(--font-size-body-small);
+}
+
+.feedback {
+    display: grid;
+    gap: var(--space-1);
 }
 
 .hint {

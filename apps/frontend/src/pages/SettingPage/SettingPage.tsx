@@ -18,7 +18,9 @@ function SettingPage(){
     const [soundEnabled, setSoundEnabled] = useState(true);
     const [cameraAlternativEnabled, setcameraAlternativEnabled] = useState(false);
     const [theme, setTheme] = useState('system');
-    
+    const [language, setLanguage] = useState('rus');
+    const [volume, setVolume] = useState(70);
+
     return(
         <main>
             <div className={styles.layout}>
@@ -35,9 +37,9 @@ function SettingPage(){
                         level={1}>
                     </SectionHeader>
                 </div>
-                
 
-                <div className={styles.content}> 
+
+                <div className={styles.content}>
                     <section className={styles.card}>
                         <h2 className={styles.title}>Внешний вид</h2>
                         <Select
@@ -54,8 +56,8 @@ function SettingPage(){
                             <Select
                                 label = "Язык"
                                 icon = {<GlobeIcon size={20}/>}
-                                value = {theme}
-                                onChange={(event) => setTheme(event.currentTarget.value)}
+                                value = {language}
+                                onChange={(event) => setLanguage(event.currentTarget.value)}
                                 options={[
                                     { value: 'rus', label: 'Русский' },
                                     { value: 'eng', label: 'Английский' },
@@ -77,6 +79,11 @@ function SettingPage(){
                             checked={soundEnabled}
                             onChange={(event) => setSoundEnabled(event.currentTarget.checked)}
                             icon = {<SpeakerHighIcon size={20}/>}/>
+                        <div className={styles.volume}>
+                            <label htmlFor="game-volume">Громкость <span>{volume}%</span></label>
+                            <input id="game-volume" type="range" min={0} max={100} value={volume}
+                                disabled={!soundEnabled} onChange={(event) => setVolume(Number(event.currentTarget.value))} />
+                        </div>
                     </section>
 
                     <section className={styles.card}>
@@ -86,19 +93,19 @@ function SettingPage(){
                             checked={cameraAlternativEnabled}
                             onChange={(event) => setcameraAlternativEnabled(event.currentTarget.checked)}
                             icon = {<FlipHorizontalIcon size = {20}/>}/>
+                        <p className={styles.note}>Отражает изображение в предпросмотре.</p>
                     </section>
 
                     <section className={styles.card}>
                         <h2 className={styles.title}>Аккаунт</h2>
                         <Button
-                            variant='ghost'
-                            className={styles.logOut}
+                            variant='danger'
                             startIcon = {<SignOutIcon size = {20}/>}
                             >Выйти из аккаунта</Button>
                     </section>
                 </div>
             </div>
-            
+
         </main>
     );
 }

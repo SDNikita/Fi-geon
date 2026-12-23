@@ -1,48 +1,36 @@
 .page {
-    box-sizing: border-box;
     min-height: 100svh;
     padding: var(--space-6);
-
-    // Затемнение сохраняет читаемость текста поверх иллюстрации.
-    background-color: var(--color-surface-level-0);
-    background-image:
-        linear-gradient(var(--color-background-shade), var(--color-background-shade)),
-        url('../../assets/backgrounds/night-temple.png');
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center, 24% center;
+    background: linear-gradient(var(--color-background-shade), var(--color-background-shade)), url('../../assets/backgrounds/night-temple.png') 30% center / cover no-repeat var(--color-surface-level-0);
 }
 
 .layout {
     display: grid;
+    align-content: center;
     gap: var(--space-6);
-
     width: 100%;
-    max-width: var(--max-width-pc);
-    min-height: calc(100svh - var(--space-6) * 2);
+    max-width: 1040px;
+    min-height: calc(100svh - 48px);
     margin-inline: auto;
+    padding-block: var(--space-6);
 }
 
 .art {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-top: var(--space-8);
+    display: grid;
+    place-items: center;
 }
 
 .emblem {
     display: block;
-    width: clamp(180px, 55vw, 320px);
+    width: clamp(144px, 42vw, 224px);
     max-width: 100%;
     height: auto;
 }
 
 .content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    display: grid;
+    justify-items: center;
     gap: var(--space-8);
-
     min-width: 0;
     text-align: center;
 }
@@ -51,44 +39,42 @@
     width: 100%;
 }
 
+.intro p {
+    margin: var(--space-5) auto 0;
+    max-width: 30ch;
+    font-size: 16px;
+}
+
 .brandTitle {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: var(--space-2);
-
-    margin: 0;
-    font-family: var(--font-family-body);
-    font-size: clamp(32px, 8.5vw, 64px);
+    font-size: clamp(36px, 10vw, 64px);
     font-weight: 900;
     line-height: 1;
     text-transform: uppercase;
+    letter-spacing: -0.04em;
 }
 
 .brandName {
     display: block;
     color: var(--color-content-primary);
-    white-space: nowrap;
 }
 
 .brandSubtitle {
     display: block;
     color: var(--color-primary-default);
-    font-size: 0.55em;
-    letter-spacing: 0.12em;
-
-    padding-left: 0.12em;
+    font-size: 0.48em;
+    letter-spacing: 0.18em;
+    padding-left: 0.18em;
 }
 
 .actions {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-5);
-
+    display: grid;
+    gap: var(--space-3);
     width: 100%;
-    max-width: 400px;
-    margin-top: auto;
-    padding-top: var(--space-6);
+    max-width: 360px;
 }
 
 .login {
@@ -96,68 +82,41 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: var(--space-2);
-
+    gap: var(--space-1);
     color: var(--color-content-tertiary);
     font-size: var(--font-size-body-small);
 }
 
-// Компактные телефоны.
-@media (max-width: 359px) {
-    .page {
-        padding: var(--space-4);
-    }
-
-    .layout {
-        min-height: calc(100svh - var(--space-4) * 2);
-    }
-
-    .art {
-        padding-top: var(--space-4);
-    }
-}
-
-// Компьютеры и широкие планшеты.
 @media (min-width: 900px) {
     .page {
         padding: var(--space-12);
         background-position: center;
     }
-
     .layout {
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: auto;
+        grid-template-columns: 1fr 1.2fr;
         align-items: center;
-        gap: var(--space-12);
-
-        min-height: calc(100svh - var(--space-12) * 2);
+        gap: 80px;
+        min-height: calc(100svh - 96px);
     }
-
-    .art {
-        padding-top: 0;
-    }
-
     .emblem {
-        width: 100%;
-        max-width: 480px;
+        width: 320px;
     }
-
     .content {
-        align-items: flex-start;
+        justify-items: start;
+        gap: var(--space-10);
         text-align: left;
     }
-
     .brandTitle {
         align-items: flex-start;
-        font-size: clamp(44px, 5vw, 68px);
+        font-size: clamp(48px, 5vw, 64px);
     }
-
     .brandSubtitle {
         padding-left: 0;
     }
-
-    .actions {
-        margin-top: var(--space-6);
-        padding-top: 0;
+    .intro p {
+        margin-left: 0;
+    }
+    .login {
+        justify-content: flex-start;
     }
 }

@@ -1,87 +1,78 @@
-.select {
-    padding-inline: var(--space-3);
-    border: 1px solid var(--color-border-default);
-    border-radius: var(--radius-xs);
-    background: var(--color-surface-level-1);
-    color: var(--color-content-primary);
-    font-weight: var(--font-weight-semibold);
-    cursor: pointer;
-    align-items: center;
-    
-}
-.field{
-    display:grid;
-    grid-template-columns: 1fr 55%;
+.field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 56%);
     align-items: center;
     gap: var(--space-3);
+    min-width: 0;
 }
 
-.select:disabled {
-    cursor: not-allowed;
-}
 .label {
     display: flex;
     align-items: center;
     gap: var(--space-2);
-
     color: var(--color-content-primary);
     font-family: var(--font-family-body);
     font-size: var(--font-size-label);
-    font-weight: var(--font-weight-regular);
-    line-height: var(--line-height-body);
+    font-weight: 400;
+    line-height: 1.5;
 }
 
 .icon {
     display: flex;
     flex-shrink: 0;
-}
-.field > label {
-    color: var(--color-content-primary);
-    font-family: var(--font-family-body);
-    font-size: var(--font-size-label);
-    font-weight: var(--font-weight-regular);
-    line-height: var(--line-height-body);
+    width: 20px;
+    height: 20px;
+    color: var(--color-content-secondary);
 }
 
-@supports (appearance: base-select) and selector(::picker(select)){
-    .select,
-    .select::picker(select){
+.select {
+    padding-inline: var(--space-3);
+    border-color: var(--color-border-default);
+    background: var(--color-surface-level-0);
+    font-size: var(--font-size-body-small);
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.select:disabled {
+    cursor: not-allowed;
+}
+
+@supports (appearance: base-select) and selector(::picker(select)) {
+    .select, .select::picker(select) {
         appearance: base-select;
     }
-
-    .select::picker(select){
-        margin-block: var(--space-2);
+    .select {
+        display: flex;
+        align-items: center;
+    }
+    .select::picker(select) {
+        margin-block: var(--space-1);
         padding: var(--space-1);
         border: 1px solid var(--color-border-default);
         border-radius: var(--radius-sm);
-        background: var(--color-surface-level-0);
+        background: var(--color-surface-level-2);
         color: var(--color-content-primary);
-        
     }
     .select::picker-icon {
-        color: var(--color-primary-default);
+        color: var(--color-content-tertiary);
     }
-
     .select:open::picker-icon {
         rotate: 180deg;
     }
-
     .select option {
+        min-height: 40px;
         padding: var(--space-3);
         border-radius: var(--radius-xs);
-        font-weight: var(--font-weight-regular);
+        font-weight: 400;
     }
-
     .select option:not(:disabled):is(:hover, :focus-visible) {
-        background: var(--color-surface-level-2);
+        background: var(--color-surface-level-3);
     }
-
     .select option:checked {
         background: var(--color-surface-selected);
         color: var(--color-primary-default);
-        font-weight: var(--font-weight-semibold);
     }
-
     .select option::checkmark {
         display: none;
     }

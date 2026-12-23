@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef } from "react";
 import styles from './BaseButton.module.scss';
 export type BaseButtonProps = ComponentPropsWithoutRef<"button"> & {
-    variant?: "primary" | "secondary" | "gold" | "ghost";
+    variant?: "primary" | "secondary" | "gold" | "ghost" | 'danger';
     size?: "sm" | "md" | "lg";
     fullWidth?: boolean;
 };

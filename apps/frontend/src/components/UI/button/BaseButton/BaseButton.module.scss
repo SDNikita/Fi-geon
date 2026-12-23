@@ -64,6 +64,18 @@
     --button-content: var(--color-content-primary);
 }
 
+.danger {
+    --button-background: var(--color-danger-subtle);
+    --button-background-hover: color-mix(in srgb, var(--color-danger-subtle) 80%, var(--color-danger-default));
+    --button-background-active: color-mix(in srgb, var(--color-danger-subtle) 65%, var(--color-danger-default));
+    --button-content: var(--color-danger-default);
+    --button-border: var(--color-danger-default);
+}
+
+.button.danger:focus-visible {
+    outline-color: var(--color-danger-default);
+}
+
 @media (hover: hover) {
     .button:hover:not(:disabled) {
         background: var(--button-background-hover);

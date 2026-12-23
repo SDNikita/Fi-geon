@@ -53,7 +53,7 @@ function SchoolPage() {
           />
 
           <div className={styles.selection}>
-            <p className={styles.schoolLabel}>Школа ученика</p>
+            <p className={styles.schoolLabel}>Шаг 2 из 2 · Школа ученика</p>
             <div className={styles.schools}>
                 {schools.map((item) => (
                     <RadioCard
@@ -72,8 +72,8 @@ function SchoolPage() {
 
 
           <div className={styles.actions}>
-            <Button size="lg" fullWidth onClick={() => navigate("/")}>
-              Продолжить
+            <Button size="lg" fullWidth onClick={() => navigate('/dungeon')}>
+              Войти в подземелье
             </Button>
           </div>
           <div className={styles.footerText}>
